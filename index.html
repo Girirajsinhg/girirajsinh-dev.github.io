@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIOne Solutions — AI-Powered Business Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--ink:#0A0F1E;--ink2:#2C3E6B;--ink3:#5A6A8A;
+--sky:#F0F4FF;--sky2:#E2EAFF;--sky3:#C8D8FF;
+--gold:#F5A623;--gold2:#FBD07C;
+--electric:#3B6EFF;--electric2:#6B96FF;
+--mint:#00C9A7;--mint2:#80E8D3;
+--white:#FFFFFF;
+--card-shadow:0 2px 24px rgba(10,15,30,0.08);
+--radius:16px;--radius-sm:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--white);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(59,110,255,0.08);height:68px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--ink);letter-spacing:-0.5px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-badge{width:32px;height:32px;background:linear-gradient(135deg,var(--electric),var(--mint));border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:15px;font-weight:800}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--ink3);font-size:15px;font-weight:400;transition:color 0.2s}
+.nav-links a:hover{color:var(--electric)}
+.nav-cta{background:var(--ink);color:white;padding:10px 24px;border-radius:100px;font-size:14px;font-weight:500;text-decoration:none;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.nav-cta:hover{background:var(--electric);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:0 5%;background:var(--white);position:relative;overflow:hidden;padding-top:68px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;margin:0 auto;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--sky);border:1px solid var(--sky3);padding:6px 16px;border-radius:100px;font-size:13px;font-weight:500;color:var(--electric);margin-bottom:28px}
+.tag-dot{width:6px;height:6px;background:var(--mint);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(42px,5vw,64px);line-height:1.05;letter-spacing:-2px;color:var(--ink);margin-bottom:24px}
+.accent2{background:linear-gradient(135deg,var(--electric),var(--mint));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:18px;line-height:1.7;color:var(--ink3);margin-bottom:40px;font-weight:300;max-width:480px}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--ink);color:white;padding:16px 32px;border-radius:100px;font-size:16px;font-weight:500;text-decoration:none;transition:all 0.25s;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--electric);transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,110,255,0.3)}
+.btn-secondary{color:var(--ink);font-size:15px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all 0.2s}
+.btn-secondary:hover{color:var(--electric);gap:10px}
+.hero-visual{position:relative}
+.hero-card-stack{position:relative;height:480px}
+.hcard{position:absolute;background:white;border-radius:var(--radius);box-shadow:var(--card-shadow);padding:20px 24px}
+.hcard-main{width:100%;top:0;border:1px solid rgba(59,110,255,0.1)}
+.hcard-float1{width:66%;bottom:32px;left:0;border:1px solid rgba(0,201,167,0.15);transform:rotate(-3deg);animation:float1 6s ease-in-out infinite}
+.hcard-float2{width:54%;bottom:80px;right:0;border:1px solid rgba(245,166,35,0.2);transform:rotate(2deg);animation:float2 8s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-8px)}}
+@keyframes float2{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-12px)}}
+.card-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.ci-blue{background:var(--sky2)}.ci-mint{background:#E0FAF4}.ci-gold{background:#FFF3D6}
+.card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--ink)}
+.card-sub{font-size:12px;color:var(--ink3)}
+.progress-bar{height:6px;background:var(--sky2);border-radius:100px;margin:8px 0;overflow:hidden}
+.progress-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--electric),var(--mint))}
+.stat-row{display:flex;justify-content:space-between;align-items:center;margin:4px 0}
+.stat-label{font-size:12px;color:var(--ink3)}
+.stat-val{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--ink)}
+.stat-val.green{color:var(--mint)}.stat-val.gold{color:var(--gold)}
+.dot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sky2)}
+.dot.on{background:var(--electric)}.dot.on2{background:var(--mint)}
+.hero-bg-blob{position:absolute;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none}
+.blob1{width:600px;height:600px;background:rgba(59,110,255,0.06);top:-100px;right:-200px}
+.blob2{width:400px;height:400px;background:rgba(0,201,167,0.05);bottom:0;left:100px}
+
+/* STATS */
+.stats-bar{background:var(--ink);padding:32px 5%}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-item{text-align:center;padding:8px 0;border-right:1px solid rgba(255,255,255,0.1)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:36px;color:white;letter-spacing:-1px}
+.stat-num span{color:var(--mint);font-size:28px}
+.stat-desc{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px}
+
+/* SECTIONS */
+section{padding:100px 5%}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{display:inline-block;background:var(--sky);color:var(--electric);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:100px;margin-bottom:20px}
+h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-1.5px;color:var(--ink);margin-bottom:20px}
+.section-lead{font-size:18px;color:var(--ink3);line-height:1.7;max-width:560px;font-weight:300}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+
+/* SERVICES */
+.services{background:var(--sky)}
+.service-card{background:white;border-radius:var(--radius);padding:32px;border:1px solid rgba(59,110,255,0.06);transition:all 0.3s;position:relative;overflow:hidden}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--electric),var(--mint));transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(59,110,255,0.1)}
+.service-card:hover::after{transform:scaleX(1)}
+.service-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
+.si1{background:var(--sky2)}.si2{background:#E0FAF4}.si3{background:#FFF3D6}
+.si4{background:#FFE8F0}.si5{background:#F0EEFF}.si6{background:#E8F8FF}
+.service-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:19px;margin-bottom:10px;color:var(--ink)}
+.service-card p{font-size:14px;color:var(--ink3);line-height:1.7}
+.service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.stag{background:var(--sky);color:var(--electric);font-size:11px;font-weight:500;padding:4px 10px;border-radius:100px}
+
+/* PROCESS */
+.process-steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:80px 1fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--sky2)}
+.step:last-child{border-bottom:none}
+.step-num{font-family:'Syne',sans-serif;font-weight:800;font-size:48px;color:var(--sky3);line-height:1;padding-top:4px;transition:color 0.3s}
+.step:hover .step-num{color:var(--electric)}
+.step-content h3{font-family:'Syne',sans-serif;font-weight:700;font-size:20px;margin-bottom:8px;color:var(--ink)}
+.step-content p{font-size:15px;color:var(--ink3);line-height:1.7}
+.step-badge{display:inline-flex;align-items:center;gap:6px;background:var(--sky);padding:4px 12px;border-radius:100px;font-size:12px;color:var(--electric);font-weight:500;margin-top:12px}
+
+/* CASE STUDY */
+.case-card{background:var(--ink);border-radius:24px;padding:60px;color:white;position:relative;overflow:hidden}
+.case-card::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:rgba(59,110,255,0.15);border-radius:50%}
+.case-tag{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:100px;display:inline-block;margin-bottom:20px}
+.case-card h3{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-1px;color:white;margin-bottom:20px}
+.case-desc{font-size:16px;color:rgba(255,255,255,0.65);line-height:1.8;max-width:500px;margin-bottom:40px;font-weight:300}
+.case-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.1)}
+.cs-num{font-family:'Syne',sans-serif;font-weight:800;font-size:36px;color:var(--mint);letter-spacing:-1px}
+.cs-label{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px}
+.tech-stack{display:flex;flex-wrap:wrap;gap:10px}
+.tech-pill{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.1);padding:6px 14px;border-radius:100px;font-size:13px}
+
+/* TECHNOLOGY */
+.tech-section{background:var(--sky)}
+.tech-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:48px}
+.tech-item{background:white;border-radius:var(--radius-sm);padding:20px 16px;text-align:center;border:1px solid rgba(59,110,255,0.06);transition:all 0.25s;cursor:default}
+.tech-item:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(59,110,255,0.1);border-color:rgba(59,110,255,0.15)}
+.tech-logo{font-size:28px;margin-bottom:8px}
+.tech-name{font-size:12px;font-weight:500;color:var(--ink3)}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.price-card{background:white;border-radius:var(--radius);padding:36px;border:1px solid rgba(59,110,255,0.08);position:relative;transition:all 0.3s}
+.price-card.featured{background:var(--ink);border-color:var(--ink)}
+.price-card:not(.featured):hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(59,110,255,0.1)}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--electric),var(--mint));color:white;font-size:12px;font-weight:600;padding:5px 16px;border-radius:100px;white-space:nowrap}
+.price-name{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;margin-bottom:8px;color:var(--ink)}
+.price-card.featured .price-name{color:white}
+.price-desc{font-size:13px;color:var(--ink3);margin-bottom:24px;line-height:1.6}
+.price-card.featured .price-desc{color:rgba(255,255,255,0.6)}
+.price-amount{font-family:'Syne',sans-serif;font-weight:800;font-size:42px;letter-spacing:-2px;line-height:1;margin-bottom:6px;color:var(--ink)}
+.price-card.featured .price-amount{color:white}
+.price-period{font-size:13px;color:var(--ink3);margin-bottom:28px}
+.price-card.featured .price-period{color:rgba(255,255,255,0.5)}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.price-features li{font-size:14px;display:flex;align-items:center;gap:10px;color:var(--ink3)}
+.price-card.featured .price-features li{color:rgba(255,255,255,0.75)}
+.check{width:18px;height:18px;border-radius:50%;background:var(--sky2);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.price-card.featured .check{background:rgba(255,255,255,0.15);color:white}
+.price-btn{width:100%;padding:14px;border-radius:100px;font-size:15px;font-weight:500;border:none;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.price-btn-outline{background:transparent;border:1.5px solid rgba(59,110,255,0.2);color:var(--ink)}
+.price-btn-outline:hover{background:var(--electric);color:white;border-color:var(--electric)}
+.price-btn-solid{background:white;color:var(--ink)}
+.price-btn-solid:hover{background:var(--electric);color:white}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+.why-card{padding:28px;border-radius:var(--radius-sm);border:1px solid var(--sky2);transition:all 0.25s;display:flex;gap:20px;align-items:flex-start}
+.why-card:hover{border-color:var(--sky3);background:var(--sky)}
+.why-icon{width:44px;height:44px;border-radius:12px;background:var(--sky2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.why-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:6px;color:var(--ink)}
+.why-card p{font-size:14px;color:var(--ink3);line-height:1.7}
+
+/* CONTACT */
+.contact-section{background:var(--ink);padding:100px 5%;color:white;text-align:center}
+.contact-section h2{color:white}
+.contact-lead{font-size:18px;color:rgba(255,255,255,0.55);line-height:1.7;max-width:560px;margin:0 auto 48px;font-weight:300}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:720px;margin:0 auto 56px}
+.contact-item{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-sm);padding:24px;transition:all 0.25s}
+.contact-item:hover{background:rgba(255,255,255,0.1)}
+.contact-item-icon{font-size:24px;margin-bottom:12px}
+.contact-item-label{font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+.contact-item-val{font-size:14px;color:white;font-weight:500}
+.cta-pair{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-white{background:white;color:var(--ink);padding:16px 32px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none;transition:all 0.25s;font-family:'DM Sans',sans-serif}
+.btn-white:hover{background:var(--mint);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,0.2);color:white;padding:16px 32px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none;transition:all 0.25s;font-family:'DM Sans',sans-serif}
+.btn-ghost:hover{border-color:white;background:rgba(255,255,255,0.06)}
+
+/* FOOTER */
+footer{background:#07090F;padding:32px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:rgba(255,255,255,0.7)}
+.footer-copy{font-size:13px;color:rgba(255,255,255,0.3)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{text-decoration:none;color:rgba(255,255,255,0.35);font-size:13px;transition:color 0.2s}
+.footer-links a:hover{color:rgba(255,255,255,0.7)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-grid,.two-col{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .three-col{grid-template-columns:1fr 1fr}
+  .tech-grid{grid-template-columns:repeat(3,1fr)}
+  .pricing-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .case-card>div{grid-template-columns:1fr !important}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .three-col{grid-template-columns:1fr}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .case-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-badge">A1</div>
+    AIOne Solutions
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in touch →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-blob blob1"></div>
+  <div class="hero-bg-blob blob2"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">
+        <span class="tag-dot"></span>
+        AI-Powered Business Solutions
+      </div>
+      <h1>We build AI systems <span class="accent2">that work for you</span></h1>
+      <p class="hero-sub">AIOne Solutions designs and delivers intelligent automation, conversational AI, and MCP-powered integrations that transform how your business operates — 24/7, at scale.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Start a project →</a>
+        <a href="#work" class="btn-secondary">See our work →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hcard hcard-main">
+          <div class="card-header">
+            <div class="card-icon ci-blue">🤖</div>
+            <div>
+              <div class="card-title">AI Booking Bot — </div>
+              <div class="card-sub">WhatsApp · Claude AI · MCP</div>
+            </div>
+          </div>
+          <div class="stat-row"><span class="stat-label">Bookings automated</span><span class="stat-val green">+847 this month</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+          <div class="stat-row"><span class="stat-label">Avg. booking time</span><span class="stat-val">2m 34s</span></div>
+          <div class="stat-row"><span class="stat-label">Staff cost saved</span><span class="stat-val gold">€3,240 / mo</span></div>
+          <div class="dot-grid">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on2"></div><div class="dot"></div>
+            <div class="dot on"></div><div class="dot on2"></div><div class="dot"></div><div class="dot on"></div><div class="dot on"></div>
+            <div class="dot on2"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div><div class="dot on2"></div>
+          </div>
+          <div class="stat-row"><span class="stat-label">Uptime this month</span><span class="stat-val green">99.98%</span></div>
+        </div>
+        <div class="hcard hcard-float1">
+          <div class="card-header">
+            <div class="card-icon ci-mint">📱</div>
+            <div><div class="card-title">WhatsApp Response</div><div class="card-sub">Instant · Automated</div></div>
+          </div>
+          <div style="font-size:12px;color:var(--ink3);line-height:1.6">"I need reservation 15 June 14:00 to 20 June 16:00"</div>
+          <div style="margin-top:8px;font-size:12px;color:var(--electric);font-weight:500">✅ 4 options returned in 1.2s</div>
+        </div>
+        <div class="hcard hcard-float2">
+          <div class="card-header">
+            <div class="card-icon ci-gold">💶</div>
+            <div><div class="card-title">ROI This Quarter</div></div>
+          </div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:var(--ink)">445%</div>
+          <div style="font-size:12px;color:var(--ink3)">Return on investment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">1<span>+</span></div><div class="stat-desc">AI systems delivered</div></div>
+    <div class="stat-item"><div class="stat-num">~<span>%</span></div><div class="stat-desc">Client satisfaction rate</div></div>
+    <div class="stat-item"><div class="stat-num">~€M<span>+</span></div><div class="stat-desc">Client cost savings</div></div>
+    <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-desc">Uptime guarantee</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="two-col">
+      <div>
+        <div class="section-tag reveal">What we do</div>
+        <h2 class="reveal reveal-delay-1">End-to-end AI development</h2>
+        <p class="section-lead reveal reveal-delay-2">From strategy to deployment, we build AI systems that are practical, scalable, and genuinely useful for your business.</p>
+      </div>
+    </div>
+    <div class="three-col" style="margin-top:56px">
+      <div class="service-card reveal">
+        <div class="service-icon si1">🤖</div>
+        <h3>Conversational AI & Chatbots</h3>
+        <p>WhatsApp, web chat, and voice assistants powered by Claude, GPT-4 and other frontier models. Natural conversations that complete real tasks.</p>
+        <div class="service-tags"><span class="stag">Claude AI</span><span class="stag">WhatsApp</span><span class="stag">Twilio</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon si2">🔗</div>
+        <h3>MCP Server Development</h3>
+        <p>Custom Model Context Protocol servers that connect your business systems to any AI assistant — built once, works with Claude, ChatGPT, Copilot and more.</p>
+        <div class="service-tags"><span class="stag">MCP</span><span class="stag">Node.js</span><span class="stag">Railway</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon si3">⚡</div>
+        <h3>Business Process Automation</h3>
+        <p>Intelligent automation of repetitive workflows — booking systems, order processing, customer communications, and document handling.</p>
+        <div class="service-tags"><span class="stag">Automation</span><span class="stag">REST API</span><span class="stag">Zapier</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon si4">📊</div>
+        <h3>AI Analytics & Dashboards</h3>
+        <p>Real-time reporting dashboards that surface actionable insights from your business data — connected directly to your operational systems.</p>
+        <div class="service-tags"><span class="stag">Analytics</span><span class="stag">React</span><span class="stag">D3.js</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon si5">🛡️</div>
+        <h3>API Design & Integration</h3>
+        <p>Secure REST API design, third-party integrations, and microservice architecture. We connect your systems and protect your data.</p>
+        <div class="service-tags"><span class="stag">REST API</span><span class="stag">OAuth</span><span class="stag">Security</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon si6">🚀</div>
+        <h3>Cloud Deployment & DevOps</h3>
+        <p>Production-ready cloud deployment with CI/CD pipelines, monitoring, and auto-scaling. Your system stays live, fast and secure.</p>
+        <div class="service-tags"><span class="stag">Railway</span><span class="stag">GitHub</span><span class="stag">Docker</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section id="process">
+  <div class="section-inner">
+    <div class="two-col">
+      <div>
+        <div class="section-tag reveal">How we work</div>
+        <h2 class="reveal reveal-delay-1">A process built for results</h2>
+        <p class="section-lead reveal reveal-delay-2">We don't just write code. We understand your business, design the right solution, and deliver something that works in the real world.</p>
+      </div>
+      <div class="process-steps reveal reveal-delay-1">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Discovery & Strategy</h3>
+            <p>We map your current workflow, identify automation opportunities, and define clear success metrics before a single line of code is written.</p>
+            <span class="step-badge">🎯 1 week</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Design & Architecture</h3>
+            <p>System architecture, data flow diagrams, API contracts, and security model — all agreed with you before development begins.</p>
+            <span class="step-badge">📐 1 week</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Build & Test</h3>
+            <p>Iterative development with weekly demos. Comprehensive testing including unit, integration, UAT and real-world scenarios.</p>
+            <span class="step-badge">⚙️ 2–4 weeks</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Deploy & Support</h3>
+            <p>Phased production rollout with monitoring, documentation, and 30-day post-launch support included as standard.</p>
+            <span class="step-badge">🚀 1 week</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section id="work" style="background:var(--sky)">
+  <div class="section-inner">
+    <div class="section-tag reveal">Featured work</div>
+    <h2 class="reveal reveal-delay-1" style="margin-bottom:40px"> AI Booking System</h2>
+    <div class="case-card reveal reveal-delay-2">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;position:relative;z-index:1">
+        <div>
+          <span class="case-tag">Srijee Travels India</span>
+          <h3>WhatsApp booking bot that replaced manual processes</h3>
+          <p class="case-desc">Travel Agency needed a way to handle reservations 24/7 without increasing headcount. We built a complete AI booking system and delivered in 6 weeks.</p>
+          <div class="tech-stack">
+            <span class="tech-pill">Claude AI</span>
+            <span class="tech-pill">MCP Server</span>
+            <span class="tech-pill">Twilio WhatsApp</span>
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">Railway</span>
+          </div>
+        </div>
+        <div>
+          <div class="case-stats">
+            <div><div class="cs-num">445%</div><div class="cs-label">ROI in Year 1</div></div>
+            <div><div class="cs-num">&lt;3min</div><div class="cs-label">Avg booking time</div></div>
+            <div><div class="cs-num">24/7</div><div class="cs-label">Availability</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px">
+            <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px">Monthly impact</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:rgba(255,255,255,0.55)">Staff cost saved</span><span style="color:var(--mint);font-weight:600">€3,500+</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:rgba(255,255,255,0.55)">Bookings automated</span><span style="color:white;font-weight:500">850+</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:rgba(255,255,255,0.55)">System running cost</span><span style="color:rgba(255,255,255,0.7)">€107/mo</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section id="technology">
+  <div class="section-inner">
+    <div class="section-tag reveal">Technology</div>
+    <h2 class="reveal reveal-delay-1">Built on the best stack</h2>
+    <p class="section-lead reveal reveal-delay-2">We work with leading AI platforms and modern infrastructure to deliver reliable, scalable systems.</p>
+    <div class="tech-grid reveal reveal-delay-1">
+      <div class="tech-item"><div class="tech-logo">🤖</div><div class="tech-name">Claude AI</div></div>
+      <div class="tech-item"><div class="tech-logo">💬</div><div class="tech-name">ChatGPT</div></div>
+      <div class="tech-item"><div class="tech-logo">📱</div><div class="tech-name">WhatsApp API</div></div>
+      <div class="tech-item"><div class="tech-logo">🔗</div><div class="tech-name">MCP Protocol</div></div>
+      <div class="tech-item"><div class="tech-logo">⚡</div><div class="tech-name">Node.js</div></div>
+      <div class="tech-item"><div class="tech-logo">⚛️</div><div class="tech-name">React</div></div>
+      <div class="tech-item"><div class="tech-logo">🚀</div><div class="tech-name">Railway</div></div>
+      <div class="tech-item"><div class="tech-logo">🐙</div><div class="tech-name">GitHub</div></div>
+      <div class="tech-item"><div class="tech-logo">📡</div><div class="tech-name">Twilio</div></div>
+      <div class="tech-item"><div class="tech-logo">🔒</div><div class="tech-name">OAuth 2.0</div></div>
+      <div class="tech-item"><div class="tech-logo">📊</div><div class="tech-name">REST APIs</div></div>
+      <div class="tech-item"><div class="tech-logo">☁️</div><div class="tech-name">AWS / GCP</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--sky)">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <div class="section-tag reveal">Pricing</div>
+      <h2 class="reveal reveal-delay-1">Transparent investment</h2>
+      <p class="section-lead reveal reveal-delay-2" style="margin:0 auto">Every project is unique. These packages are starting points — we're always open to finding a structure that works for you.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-name">Starter</div>
+        <div class="price-desc">For small businesses looking to automate a single process or integration.</div>
+        <div class="price-amount">€2,500</div>
+        <div class="price-period">one-time project fee</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Single automation workflow</li>
+          <li><span class="check">✓</span> REST API integration</li>
+          <li><span class="check">✓</span> Cloud deployment</li>
+          <li><span class="check">✓</span> 30-day support</li>
+          <li><span class="check">✓</span> Full code ownership</li>
+        </ul>
+        <button class="price-btn price-btn-outline" onclick="document.getElementById('contact').scrollIntoView()">Get started</button>
+      </div>
+      <div class="price-card featured reveal reveal-delay-1">
+        <span class="popular-badge">Most popular</span>
+        <div class="price-name">Business</div>
+        <div class="price-desc">Complete AI solution with WhatsApp bot, MCP server and full booking flow.</div>
+        <div class="price-amount">€8,500</div>
+        <div class="price-period">one-time project fee</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Full MCP server (7 tools)</li>
+          <li><span class="check">✓</span> WhatsApp bot integration</li>
+          <li><span class="check">✓</span> Claude AI integration</li>
+          <li><span class="check">✓</span> Security architecture</li>
+          <li><span class="check">✓</span> Human escalation logic</li>
+          <li><span class="check">✓</span> 30-day support included</li>
+        </ul>
+        <button class="price-btn price-btn-solid" onclick="document.getElementById('contact').scrollIntoView()">Start project</button>
+      </div>
+      <div class="price-card reveal reveal-delay-2">
+        <div class="price-name">Enterprise</div>
+        <div class="price-desc">Custom AI ecosystem with analytics, mobile payments, and full integrations.</div>
+        <div class="price-amount">Custom</div>
+        <div class="price-period">based on scope</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Everything in Business</li>
+          <li><span class="check">✓</span> Analytics dashboard</li>
+          <li><span class="check">✓</span> Mobile payment integration</li>
+          <li><span class="check">✓</span> Multi-language support</li>
+          <li><span class="check">✓</span> Priority support SLA</li>
+          <li><span class="check">✓</span> Quarterly strategy review</li>
+        </ul>
+        <button class="price-btn price-btn-outline" onclick="document.getElementById('contact').scrollIntoView()">Let's talk</button>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:32px;font-size:14px;color:var(--ink3)">💬 All prices are negotiable. We're committed to making AI accessible for every business size.</p>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div style="text-align:center;max-width:560px;margin:0 auto 0">
+      <div class="section-tag reveal">Why AIOne</div>
+      <h2 class="reveal reveal-delay-1">Senior expertise, startup speed</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🎯</div>
+        <div><h3>Business-first thinking</h3><p>We measure success by your business outcomes — cost savings, revenue generated, time saved — not by lines of code.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">🔓</div>
+        <div><h3>No lock-in</h3><p>You own all the code. Our systems are built on open standards like MCP — switch tools, add features, or take it in-house anytime.</p></div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">⚡</div>
+        <div><h3>Senior developer rate</h3><p>Every project is handled by senior engineers at €120/hr. No juniors, no middlemen. You get exactly what you pay for.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">🌍</div>
+        <div><h3>MCP-first architecture</h3><p>We build on the Model Context Protocol open standard — meaning your AI investment works with Claude, ChatGPT, Copilot and any future AI.</p></div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🛡️</div>
+        <div><h3>Security by design</h3><p>IP whitelisting, encrypted key storage, zero credentials in code — security is built in from day one, not bolted on at the end.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">📈</div>
+        <div><h3>Proven ROI</h3><p>We've delivered measurable returns for every client — with a Srijee project delivering commendable ROI in Year 1 as our most recent example.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7)">Get in touch</div>
+    <h2>Ready to build something remarkable?</h2>
+    <p class="contact-lead">Tell us about your project. We respond within one business day and are happy to start with a free 30-minute discovery call.</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div class="contact-item-label">Email</div>
+        <div class="contact-item-val">girirajsinh@gmail.com</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div class="contact-item-label">WhatsApp</div>
+        <div class="contact-item-val">+358 40 856 9604</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-label">Location</div>
+        <div class="contact-item-val">Helsinki, Finland</div>
+      </div>
+    </div>
+    <div class="cta-pair">
+      <a href="mailto:girirajsinh@gmail.com" class="btn-white">Send us an email →</a>
+      <a href="#services" class="btn-ghost">Explore services</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AIOne Solutions</div>
+  <div class="footer-copy">© 2026 AIOne Solutions. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
